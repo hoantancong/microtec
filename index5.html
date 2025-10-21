@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Universal Dynamics | Trang chủ</title>
+  <meta name="description" content="Universal Dynamics – Giải pháp cơ khí chính xác, lắp ráp – kiểm định, và tự động hóa cho công nghiệp." />
+  <style>
+    /* ===== Màu & biến ===== */
+    :root{
+      --sky:#7bd3e4; --blue:#1876c7; --blue-dark:#0d5ea6; --ink:#064d74;
+      --text:#223041; --muted:#64748b; --card:#ffffff; --line:#e6eef6; --bg:#f8fafc;
+      --radius:14px; --shadow:0 10px 24px rgba(2,6,23,.07);
+      --maxw:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    body{font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif;color:var(--text);background:var(--bg)}
+    a{color:var(--blue);text-decoration:none}
+    a:hover{color:var(--blue-dark)}
+    img{max-width:100%;display:block}
+    .container{max-width:var(--maxw);margin-inline:auto;padding:0 20px}
+
+    /* ===== Topbar ===== */
+    .topbar{background:var(--sky);border-bottom:1px solid rgba(0,0,0,.06)}
+    .topbar-inner{display:flex;align-items:center;justify-content:space-between;height:72px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand .logomark{width:38px;height:38px;border-radius:8px;background:linear-gradient(135deg,#2aa7c5,#1876c7);display:grid;place-items:center;color:#fff;font-weight:800}
+    .brand .text{line-height:1}
+    .brand .text .jp{font-weight:800;color:var(--ink)}
+    .brand .text .en{font-size:12px;color:#0b536a}
+    .contact{display:flex;align-items:center;gap:10px}
+    .badge{display:inline-flex;align-items:center;gap:.4rem;background:#fff;border:1px solid rgba(0,0,0,.08);padding:8px 10px;border-radius:999px;font-weight:700;color:#0b536a}
+    .btn{background:var(--blue-dark);color:#fff;border:none;padding:10px 14px;border-radius:999px;font-weight:700}
+    .btn:hover{background:#0b4f8d}
+
+    /* ===== Navbar ===== */
+    header{background:#fff}
+    .nav{display:flex;align-items:center;justify-content:center;border-bottom:1px solid #e5eef5}
+    .nav ul{display:flex;flex-wrap:wrap;gap:26px;list-style:none;margin:0;padding:12px 0}
+    .nav a{font-weight:800;letter-spacing:.04em;color:var(--blue)}
+
+    /* ===== Hero (Slideshow) ===== */
+    .hero{position:relative;overflow:hidden;border-bottom:1px solid #e5eef5;height:58vh;min-height:360px}
+    .slides{display:flex;width:100%;height:100%;transition:transform .65s ease}
+    .slide{flex:0 0 100%;height:100%}
+    .slide img{width:100%;height:100%;object-fit:cover}
+    .hero h1{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#fff;font-size:clamp(26px,4.6vw,48px);text-shadow:0 14px 30px rgba(0,0,0,.4);font-weight:900;letter-spacing:.02em;text-align:center}
+    .hero-btn{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.7);background:rgba(0,0,0,.25);color:#fff;font-size:22px;display:grid;place-items:center;cursor:pointer}
+    .hero-btn:hover{background:rgba(0,0,0,.38)}
+    .hero-btn.prev{left:14px}
+    .hero-btn.next{right:14px}
+
+    /* ===== Cards section (News + Recruit) ===== */
+    section{margin:36px 0}
+    .grid{display:grid;grid-template-columns:1.2fr .8fr;gap:32px;margin:34px auto}
+    .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+    .panel .hd{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px dashed var(--line)}
+    .panel .bd{padding:12px 16px}
+    .circle{min-width:64px;height:64px;border-radius:50%;border:2px solid var(--blue);color:var(--blue);display:grid;place-items:center;font-weight:900;text-align:center;line-height:1}
+    .list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+    .list time{font-size:12px;color:#64748b;margin-right:6px}
+    .recruit .bd{display:grid;gap:12px}
+    .recruit .cta{display:inline-block;background:#ff8b38;color:#fff;padding:10px 14px;border-radius:999px;font-weight:800}
+
+    /* ===== ACCESS (2 cột: trái text, phải bản đồ) ===== */
+    .access .wrap{display:grid;grid-template-columns:1.05fr 0.95fr;gap:22px;align-items:start}
+    .access h2{margin:6px 0 14px;color:var(--ink)}
+    .info{display:grid;gap:12px}
+    .info-block{background:#fbfdff;border:1px dashed var(--line);border-radius:12px;padding:12px}
+    .info-grid{display:grid;grid-template-columns:108px 1fr;gap:8px 12px;align-items:start}
+    .info-grid dt{color:var(--muted);font-weight:700}
+    .info-grid dd{margin:0}
+    .map-card{border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#eef4fb}
+    .map-square{width:100%;aspect-ratio:1/1}
+    iframe{border:0;width:100%;height:100%}
+
+    /* ===== Footer ===== */
+    footer{margin-top:40px;background:var(--sky);color:#0b536a}
+    .footer-top{padding:26px 0;border-bottom:1px solid rgba(0,0,0,.06)}
+    .foot-brand{display:flex;align-items:center;gap:12px}
+    .foot-brand .logomark{width:30px;height:30px;border-radius:7px;background:linear-gradient(135deg,#2aa7c5,#1876c7);display:grid;place-items:center;color:#fff;font-weight:800}
+    .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:24px;padding:22px 0}
+    .footer-grid h4{margin:0 0 6px;color:var(--ink)}
+    .footer-grid ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+
+    /* ===== Responsive ===== */
+    @media (max-width: 960px){
+      .grid{grid-template-columns:1fr}
+      .footer-grid{grid-template-columns:1fr 1fr}
+      .access .wrap{grid-template-columns:1fr}
+      .map-square{aspect-ratio:4/3}
+    }
+    @media (max-width: 640px){
+      .footer-grid{grid-template-columns:1fr}
+      .hero{height:46vh}
+      .brand .text .jp{font-size:14px}
+      .topbar-inner{flex-direction:column;gap:8px;height:auto;padding:10px 0}
+    }
+  </style>
+</head>
+<body>
+  <!-- ===== TOP BAR ===== -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="logomark">UD</div>
+        <div class="text">
+          <div class="jp">UNIVERSAL DYNAMICS</div>
+          <div class="en">Giải pháp công nghiệp – Cơ khí chính xác</div>
+        </div>
+      </div>
+      <div class="contact">
+        <a class="btn" href="#contact">CONTACT US</a>
+        <span class="badge">TEL: (+84) 24 1234 5678</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== NAVBAR ===== -->
+  <header>
+    <nav class="nav">
+      <ul class="container">
+        <li><a href="#">TRANG CHỦ</a></li>
+        <li><a href="#about">CHÚNG TÔI</a></li>
+        <li><a href="#technology">CÔNG NGHỆ</a></li>
+        <li><a href="#quality">CHẤT LƯỢNG</a></li>
+        <li><a href="#environment">MÔI TRƯỜNG</a></li>
+        <li><a href="#recruit">TUYỂN DỤNG</a></li>
+        <li><a href="#access">LIÊN HỆ</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ===== HERO (Slideshow) ===== -->
+  <section class="hero" id="hero">
+    <div class="slides" id="slides">
+      <div class="slide"><img src="https://images.unsplash.com/photo-1581092795360-fd1ca04f0952?q=80&w=1600&auto=format&fit=crop" alt="Xưởng gia công 1"></div>
+      <div class="slide"><img src="https://plus.unsplash.com/premium_photo-1682144976481-bdeca137be92?q=80&w=1600&auto=format&fit=crop" alt="Xưởng gia công 2"></div>
+      <div class="slide"><img src="https://images.unsplash.com/photo-1716191300020-b52dec5b70a8?q=80&w=1600&auto=format&fit=crop" alt="Xưởng gia công 3"></div>
+    </div>
+    <h1>Cùng phát triển với con người</h1>
+    <button class="hero-btn prev" id="prev" aria-label="Ảnh trước">‹</button>
+    <button class="hero-btn next" id="next" aria-label="Ảnh tiếp">›</button>
+  </section>
+
+  <!-- ===== WHAT'S NEW + RECRUIT ===== -->
+  <main class="container">
+    <div class="grid">
+      <section id="news" class="panel">
+        <div class="hd">
+          <div class="circle">TIN<br/>TỨC</div>
+          <strong>Tin mới</strong>
+        </div>
+        <div class="bd">
+          <ul class="list">
+            <li><time>2025-08-01</time><a href="#">Khai trương xưởng UD Bắc Ninh – dây chuyền tiện CNC thế hệ mới</a></li>
+            <li><time>2025-06-29</time><a href="#">Hoàn tất chứng nhận ISO 14001 cho toàn nhà máy</a></li>
+            <li><time>2025-06-21</time><a href="#">Triển khai hệ thống SPC thời gian thực tại phân xưởng 2</a></li>
+            <li><time>2025-04-03</time><a href="#">Ra mắt giải pháp tự động hóa pick & place dùng thị giác máy</a></li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="recruit" class="panel recruit">
+        <div class="hd">
+          <div class="circle">TUYỂN<br/>DỤNG</div>
+          <strong>Thông tin tuyển dụng</strong>
+        </div>
+        <div class="bd">
+          <a href="#" class="cta">Đang nhận hồ sơ • Kỹ sư QA/QC</a>
+          <a href="#" class="cta">Kỹ thuật viên tiện CNC</a>
+          <a href="#" class="cta">Thực tập sinh kỹ thuật</a>
+          <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=900&auto=format&fit=crop" alt="Làm việc tại UD" style="border-radius:12px">
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ===== ACCESS (2 cột: trái text, phải bản đồ) ===== -->
+  <section id="access" class="container access">
+    <div class="panel">
+      <h2 style="margin-left: 20px">Địa chỉ</h2>
+      <div class="wrap">
+        <!-- CỘT TRÁI: TEXT -->
+        <div class="info">
+          <div class="info-block">
+            <dl class="info-grid">
+              <dt>Trụ sở</dt>
+              <dd>Lô E100, KCN Thăng Long, Hà Nội</dd>
+              <dt>Điện thoại</dt>
+              <dd>(+84) 24 000 0000</dd>
+              <dt>Email</dt>
+              <dd>contact@universaldynamics.vn</dd>
+              <dt>Giờ làm</dt>
+              <dd>Thứ 2–Thứ 6, 8:00–17:00</dd>
+            </dl>
+          </div>
+          <div class="info-block">
+            <strong>Hướng dẫn đường đi</strong>
+            <p style="margin:6px 0 0;color:var(--muted)">Từ QL1A rẽ vào cổng KCN Thăng Long, đi thẳng 1.8 km đến lô E100 (bên phải). Có bãi đỗ xe cho khách.</p>
+          </div>
+        </div>
+        
+        <!-- CỘT PHẢI: BẢN ĐỒ -->
+        <div class="map-card">
+          <div class="map-square">
+            <iframe loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3724.299321048791!2d106.06870711540288!3d21.040389992675572!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3135a94274cbaf9d%3A0x82e6e11c4f9cf813!2sVSIP%20Bac%20Ninh%20Industrial%20Park!5e0!3m2!1svi!2s!4v1692960477433!5m2!1svi!2s">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="container footer-top">
+      <div class="foot-brand">
+        <div class="logomark">UD</div>
+        <div>
+          <strong>UNIVERSAL DYNAMICS</strong><br/>
+          <small>Quality • Technology • Environment</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-grid">
+      <div>
+        <h4>Liên hệ</h4>
+        <p>Trụ sở: Lô E100, KCN Thăng Long, Hà Nội</p>
+        <p>TEL: (+84) 24 1234 5678<br/>Email: contact@universaldynamics.vn</p>
+        <p><a href="#">Facebook</a></p>
+      </div>
+      <div>
+        <h4>Thông tin công ty</h4>
+        <ul>
+          <li><a href="#about">Giới thiệu</a></li>
+          <li><a href="#technology">Năng lực – Công nghệ</a></li>
+          <li><a href="#quality">Chính sách chất lượng</a></li>
+          <li><a href="#environment">Môi trường</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Tuyển dụng</h4>
+        <ul>
+          <li><a href="#recruit">Vị trí đang tuyển</a></li>
+          <li><a href="#">Quy trình ứng tuyển</a></li>
+          <li><a href="#">Phúc lợi</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Khác</h4>
+        <ul>
+          <li><a href="#access">Sơ đồ truy cập</a></li>
+          <li><a href="#">Tài liệu tải về</a></li>
+          <li><a href="#">Chính sách bảo mật</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">© 2011–2025 Universal Dynamics. All rights reserved.</div>
+  </footer>
+
+  <!-- ===== JS: slideshow auto 4s + nút Prev/Next ===== -->
+  <script>
+    (function(){
+      const track = document.getElementById('slides');
+      const slides = Array.from(track.children);
+      const prevBtn = document.getElementById('prev');
+      const nextBtn = document.getElementById('next');
+      let index = 0; let timerId;
+      function go(i){ index = (i + slides.length) % slides.length; track.style.transform = `translateX(-${index * 100}%)`; }
+      function next(){ go(index + 1); }
+      function prev(){ go(index - 1); }
+      function start(){ timerId = setInterval(next, 4000); }
+      function stop(){ clearInterval(timerId); }
+      nextBtn.addEventListener('click', ()=>{ stop(); next(); start(); });
+      prevBtn.addEventListener('click', ()=>{ stop(); prev(); start(); });
+      const hero = document.getElementById('hero');
+      hero.addEventListener('mouseenter', stop);
+      hero.addEventListener('mouseleave', start);
+      start();
+    })();
+  </script>
+</body>
+</html>
